@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Rubik-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Rubik-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Rubik-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Rubik-MediumItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Rubik-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Rubik-SemiBoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Rubik-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Rubik-BoldItalic.woff2") format("woff2");
+}
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/Rubik-ExtraBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Rubik;
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/Rubik-ExtraBoldItalic.woff2") format("woff2");
+}
+
+@theme {
+  --color-background: #121212;
+  --color-primary: #00ffd9;
+}
+
+html,
+body {
+  font-family: "Rubik", "sans-serif";
+}
+
+:root {
+  --gradient-bg-hero: linear-gradient(
+    to top,
+    rgb(24, 24, 24) 0%,
+    rgba(24, 24, 24, 1) 10%,
+    rgba(24, 24, 24, 0.85) 100%
+  );
+
+    --gradient-bg-clases: linear-gradient(to top, rgb(49 255 216 / 20%) 0%, rgba(49, 250, 230, 0.1) 35%, rgba(49, 250, 216, 0.05) 50%, rgba(49, 250, 206, 0) 100%);
+}
+.stroke-text {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+.card-with-peak::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8%;
+  height: 3.5%;
+  background-color: #121212;
+  clip-path: polygon(0 0, 0 200%, 100% 0);
+  z-index: 2;
+}
+
+.card-with-peak::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 92%;
+  height: 3.5%;
+  background-color: #121212;
+  clip-path: polygon(0 0, 100% 2000%, 100% 0);
+  z-index: 4;
+}
+
+option {
+  background-color: #121212; /* asumiendo que este es tu color de fondo */
+  color: white;
+  padding: 1rem;
+  border: 1px solid white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+filter{
+filter: grayscale(1);
+}
+
+svg{
+  filter: grayscale(1);
+}
+
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.cursor-pointer.hover\:scale-105.transition-all.duration-150 {
+    background: white;
+    border-radius: 20px;
+    color: black;
+}
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.xl\:text-2xl {
+    background: white;
+    border-radius: 20px;
+    color: black;
+}
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.cursor-pointer.hover\:scale-105.transition-all.duration-150 :hover {
+    background: rgb(0, 255, 213);
+    transition: .7s;
+}
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.xl\:text-2xl:hover {
+    background: rgb(0, 255, 213);
+    transition: .7s;
+}
+
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.cursor-pointer.hover\:scale-105.transition-all.duration-150:hover {
+  background: rgb(0, 255, 213);
+    transition: .7s;
+}
+
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.hover\:scale-105.transition-all.duration-150 {
+    background: white;
+    border-radius: 20px;
+    color: black;
+}
+
+a.bg-background.text-primary.text-xl.font-semibold.py-2.px-8.hover\:scale-105.transition-all.duration-150:hover {
+  background: rgb(0, 255, 213);
+  transition: .7s;
+}
+.bg-primary.px-6.xl\:px-4.xl\:py-8.py-10.flex.flex-col.w-5\/6.md\:w-full.xl\:w-11\/12.\32 xl\:w-5\/6 {
+    background: linear-gradient(to right, #101010, #00efffeb);
+}

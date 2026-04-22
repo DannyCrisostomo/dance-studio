@@ -1,0 +1,136 @@
+---
+import { Icon } from "astro-icon/components";
+const pathName = Astro.url.pathname;
+
+const links = [
+  { name: "Inicio", href: "/" },
+  { name: "Sobre Nosotros", href: "/nosotros" },
+  { name: "Estilos", href: "/estilos" },
+  { name: "Galería", href: "/galeria" },
+];
+
+// Función para normalizar y comparar rutas
+const isActiveRoute = (linkHref: string, currentPath: string) => {
+  // Normalizar rutas removiendo trailing slashes
+  const normalizeRoute = (route: string) => route === "/" ? "/" : route.replace(/\/$/, "");
+  return normalizeRoute(linkHref) === normalizeRoute(currentPath);
+};
+---
+
+<header
+  class="w-full flex justify-between md:flex-row-reverse items-center py-4 xl:py-10 sticky top-0 px-6 md:px-16 xl:px-42 2xl:px-46 z-50 bg-background/30 backdrop-blur-2xl"
+>
+  <!-- Botón y checkbox para barra lateral -->
+  <input
+    type="checkbox"
+    id="sidebar-toggle"
+    class="hidden peer"
+    checked={false}
+  />
+  <script>
+    // Asegurarse de que el menú esté cerrado al cargar la página
+    document.addEventListener("DOMContentLoaded", () => {
+      const sidebarToggle = document.getElementById(
+        "sidebar-toggle"
+      ) as HTMLInputElement;
+      if (sidebarToggle) {
+        sidebarToggle.checked = false;
+      }
+
+      // Cerrar el menú cuando se hace clic en un enlace
+      const navLinks = document.querySelectorAll("nav a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (sidebarToggle) {
+            sidebarToggle.checked = false;
+          }
+        });
+      });
+    });
+  </script>
+  <!-- Fondo negro detrás de la barra lateral -->
+  <div
+    class="fixed inset-0 z-40 bg-black/60 pointer-events-none opacity-0 h-screen peer-checked:opacity-100 peer-checked:pointer-events-auto transition-opacity duration-300"
+  >
+  </div>
+  <div
+    class="fixed top-0 left-0 h-screen w-64 bg-background shadow-2xl  text-white z-50 -translate-x-full peer-checked:translate-x-0 transition-transform duration-300 flex flex-col"
+  >
+    <label for="sidebar-toggle" class="block p-4 cursor-pointer text-right"
+      >✕</label
+    >
+    <nav class="p-6 flex flex-col">
+      <span class="text-gray-400 text-sm mb-8">Menú</span>
+      <ul class="flex flex-col gap-6">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class={`${isActiveRoute(link.href, pathName) ? "text-primary font-medium" : "text-white"}`}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))
+        }
+        <li class="mt-6">
+          <a
+            href="/contacto"
+            class="py-2 px-3 bg-primary text-background font-medium"
+            >Contáctanos</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <nav class="hidden md:flex">
+    <ul class="flex text-white gap-8">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="text-white">
+              {link.name}
+            </a>
+            {isActiveRoute(link.href, pathName) ? (
+              <div
+                transition:name="link-active"
+                class="border-2 border-primary"
+              />
+            ) : (
+              <div class="border-2 border-transparent" />
+            )}
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href="/contacto"
+          class="py-2 px-3 bg-primary text-background font-medium"
+          >Contáctanos</a
+        >
+      </li>
+    </ul>
+  </nav>
+  <label for="sidebar-toggle" class="md:hidden cursor-pointer p-2 text-white">
+    <Icon name="icon-menu" class={"text-2xl text-white md:hidden"} /></label
+  >
+  {pathName !== "/" ? (
+    <a href="/" class="xl:w-1/7 2xl:w-1/12">
+      <img
+        src="/img/dance-studio-logo.webp"
+        alt="Dance Studio Logo"
+        class="w-full"
+      style="filter: grayscale(1);"
+
+      />
+    </a>
+  ) : (
+    <img
+      src="/img/dance-studio-logo.webp"
+      alt="Dance Studio Logo"
+      class="xl:w-1/7 2xl:w-1/12"
+      style="filter: grayscale(1);"
+    />
+  )}
+</header>
